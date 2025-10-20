@@ -1,0 +1,140 @@
+const modal=document.getElementById('modal');
+const btn=document.getElementById('btnDonaciones');
+const cerrar=document.getElementById('cerrar');
+btn.onclick=()=>modal.style.display='flex';
+cerrar.onclick=()=>modal.style.display='none';
+window.onclick=(e)=>{if(e.target==modal) modal.style.display='none';}
+
+:root {
+  --morado:#8a2be2;
+  --negro:#000;
+  --tiktok:#ff0050;
+  --youtube:#ff0000;
+  --instagram1:#E1306C;
+  --instagram2:#FCAF45;
+  --facebook:#1877F2;
+  --twitch:#9146FF;
+  --kick:#53FC18;
+  --discord:#5865F2;
+  --donaciones:#FFD700;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0;
+  overflow:hidden;
+  font-family:'Inter', sans-serif;
+  color:white;
+  height:100vh;
+  background: linear-gradient(-45deg, var(--morado), var(--negro), #1a0033, var(--negro));
+  background-size:400% 400%;
+  animation: fondo 10s ease infinite;
+}
+@keyframes fondo {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+h1 {
+  font-family:'This Night', cursive;
+  font-size:64px;
+  text-align:center;
+  color:white;
+  text-shadow:0 0 15px var(--morado),0 0 25px var(--morado);
+  margin-top:20px;
+}
+.container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin-top:40px;
+  gap:12px;
+  position:relative;
+  z-index:2;
+}
+a.btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:80%;
+  max-width:320px;
+  padding:12px 16px;
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  border-radius:12px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+a.btn:hover { transform:scale(1.05); box-shadow:0 0 15px rgba(255,255,255,0.3); }
+.tiktok {background-color:var(--tiktok);}
+.youtube {background-color:var(--youtube);}
+.instagram {background:linear-gradient(90deg,var(--instagram1),var(--instagram2));}
+.facebook {background-color:var(--facebook);}
+.twitch {background-color:var(--twitch);}
+.kick {background-color:var(--kick);color:black;}
+.discord {background-color:var(--discord);}
+.donaciones {background-color:var(--donaciones);color:black;}
+.modal {
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:5;
+}
+.modal-content {
+  background:#1a1a1a;
+  padding:20px 30px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 0 20px var(--morado);
+}
+.modal-content h2 {color:var(--donaciones);}
+.close {
+  cursor:pointer;
+  background:var(--morado);
+  border:none;
+  color:white;
+  padding:6px 12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ANVIRUXZ — Enlaces</title>
+  <link href="https://fonts.googleapis.com/css2?family=This+Night&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ANVIRUXZ</h1>
+
+  <div class="container">
+    <a href="https://www.tiktok.com/@anviruxz" class="btn tiktok" target="_blank">TikTok</a>
+    <a href="https://www.youtube.com/@anviruxz" class="btn youtube" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/anviruxz" class="btn instagram" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/anviruxz" class="btn facebook" target="_blank">Facebook</a>
+    <a href="https://www.twitch.tv/anviruxz" class="btn twitch" target="_blank">Twitch</a>
+    <a href="https://kick.com/anviruxz" class="btn kick" target="_blank">Kick</a>
+    <a href="https://discord.gg/tu_codigo" class="btn discord" target="_blank">Discord</a>
+    <a href="#" id="btnDonaciones" class="btn donaciones">💰 Donaciones</a>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2>💸 Donaciones</h2>
+      <p><strong>Beneficiario:</strong> ANVIRUXZ</p>
+      <p><strong>Clave:</strong> 638180000182668270</p>
+      <button class="close" id="cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
